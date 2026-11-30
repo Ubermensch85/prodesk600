@@ -1,0 +1,13 @@
+id,type,enabled,domain,comment
+93,0,1,webanalytics.regione.umbria.it,"Analytics portale Regione Umbria"
+96,0,1,firebase-settings.crashlytics.com,"Firebase Crashlytics (configurazione app)"
+97,0,1,crashlyticsreports-pa.googleapis.com,"Firebase Crashlytics (invio report)"
+98,0,1,firebaselogging-pa.googleapis.com,"Firebase Logging (telemetria app)"
+101,0,1,dpm.demdex.net,"Adobe Audience Manager (eccezione demdex)"
+102,0,1,adobedc.demdex.net,"Adobe Experience Cloud (eccezione demdex)"
+103,0,1,gslb-2.demdex.net,"Adobe Audience Manager GSLB (eccezione demdex)"
+107,0,1,sentry.io,"Sentry error tracking (compatibilita app/siti)"
+114,1,1,nrdp.nccp.netflix.com,"Blocco endpoint Netflix (NRDP/NCCP)"
+111,2,1,(\.|^)online-metrix\.net$,"ThreatMetrix antifrode bancario/pagamenti"
+112,2,1,(\.|^)app-measurement\.com$,"Google Analytics for Firebase (compatibilita app)"
+113,2,1,(\.|^)app-analytics-services\.com$,"Google App Analytics Services (compatibilita app)"

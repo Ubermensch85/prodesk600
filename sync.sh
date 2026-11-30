@@ -37,6 +37,16 @@ if [[ -f /etc/pihole/pihole.toml ]]; then
            /etc/pihole/pihole.toml > "$REPO_DIR/dns-network/pihole/pihole.toml"
 fi
 
+# Esportazione liste e regole personalizzate Pi-hole (senza contatori/timestamp volatili)
+if [[ -f /etc/pihole/gravity.db ]]; then
+  pihole-FTL sqlite3 -header -csv /etc/pihole/gravity.db \
+    "SELECT id, enabled, type, address, comment FROM adlist ORDER BY id;" \
+    > "$REPO_DIR/dns-network/pihole/adlists.csv"
+  pihole-FTL sqlite3 -header -csv /etc/pihole/gravity.db \
+    "SELECT id, type, enabled, domain, comment FROM domainlist ORDER BY type, id;" \
+    > "$REPO_DIR/dns-network/pihole/domainlist.csv"
+fi
+
 cp /home/ubermensch/verify.sh "$REPO_DIR/dns-network/scripts/" 2>/dev/null || true
 cp /home/ubermensch/update-dnsproxy.sh "$REPO_DIR/dns-network/scripts/" 2>/dev/null || true
 
