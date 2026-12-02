@@ -1,7 +1,7 @@
 # Pi-hole configuration file (v6.9)
 # Encoding: UTF-8
 # This file is managed by pihole-FTL
-# Last updated on 2026-11-24 22:18:44 CET
+# Last updated on 2026-12-02 23:15:07 CET
 
 [dns]
   # Upstream DNS Servers to be used by Pi-hole. If this is not set, Pi-hole will not
@@ -830,7 +830,7 @@
   #
   # Allowed values are:
   #     A positive integer value in days, or 0 to disable the database
-  maxDBdays = 91
+  maxDBdays = 30 ### CHANGED, default = 91
 
   # How often do we store queries in FTL's database [seconds]?
   #
@@ -1788,6 +1788,6 @@
   all = false
 
 # Configuration statistics:
-# 167 total entries out of which 149 entries are default
-# --> 18 entries are modified
+# 167 total entries out of which 148 entries are default
+# --> 19 entries are modified
 

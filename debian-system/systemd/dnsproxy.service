@@ -1,6 +1,6 @@
 [Unit]
 Description=AdGuard DNS-over-QUIC / DoH Proxy
-After=network-online.target systemd-timesyncd.service
+After=network-online.target time-sync.target
 Wants=network-online.target
 Before=pihole-FTL.service
 
