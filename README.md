@@ -44,6 +44,8 @@ Questo repository contiene la configurazione completa, ottimizzata e documentata
   * Cache locale: `0 ms`
   * Query ricorsiva verso Quad9 (DoQ): `13–15 ms`
   * Query ricorsiva verso Cloudflare (DoH): `14–16 ms`
+* **Liste e Regole Pi-hole (`dns-network/pihole/pihole-lists.md`)**:
+  Utilizza **HaGeZi Multi PRO** + **HaGeZi TIF Medium** in formato Adblock nativo, con eccezioni documentate (tra cui il fix CNAME `cdnb.mediasetinfinity.mediaset.it` per Mediaset Infinity su iOS) esportate automaticamente in `adlists.csv` e `domainlist.csv`.
 * **Sentinel Watchdog (`dns-sentinel.sh`)**:
   Demone orario su systemd che esegue auto-healing, test DNSSEC, cattura pacchetti UDP/853 e notifica aggiornamenti software (GitHub API per `dnsproxy`, `pihole -v`, `tailscale`) su Telegram.
 
@@ -104,7 +106,10 @@ prodesk600/
 │   ├── dnsproxy/
 │   │   └── config.yaml                # File di configurazione AdGuard dnsproxy
 │   ├── pihole/
-│   │   └── pihole.toml                # Configurazione nativa Pi-hole v6 (sanitizzata)
+│   │   ├── pihole.toml                # Configurazione nativa Pi-hole v6 (sanitizzata)
+│   │   ├── adlists.csv                # Export automatico delle adlist attive (HaGeZi)
+│   │   ├── domainlist.csv             # Export automatico delle regole personalizzate
+│   │   └── pihole-lists.md            # Documentazione liste, eccezioni e storico fix
 │   ├── tailscale/
 │   │   └── tailscale-setup.md         # Istruzioni Subnet Router, Exit Node e GRO offload
 │   └── scripts/
