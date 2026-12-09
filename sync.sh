@@ -39,10 +39,10 @@ fi
 
 # Esportazione liste e regole personalizzate Pi-hole (senza contatori/timestamp volatili)
 if [[ -f /etc/pihole/gravity.db ]]; then
-  pihole-FTL sqlite3 -header -csv /etc/pihole/gravity.db \
+  sudo pihole-FTL sqlite3 -header -csv /etc/pihole/gravity.db \
     "SELECT id, enabled, type, address, comment FROM adlist ORDER BY id;" \
     > "$REPO_DIR/dns-network/pihole/adlists.csv"
-  pihole-FTL sqlite3 -header -csv /etc/pihole/gravity.db \
+  sudo pihole-FTL sqlite3 -header -csv /etc/pihole/gravity.db \
     "SELECT id, type, enabled, domain, comment FROM domainlist ORDER BY type, id;" \
     > "$REPO_DIR/dns-network/pihole/domainlist.csv"
 fi
