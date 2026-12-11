@@ -81,6 +81,10 @@ check_nts_status() {
   if command -v chronyc &>/dev/null; then
     local leap
     leap=$(chronyc tracking 2>/dev/null | awk -F': ' '/Leap status/{print $2}' | xargs)
+    if [[ "$leap" != "Normal" ]]; then
+      chronyc waitsync 10 0 0 3 >/dev/null 2>&1 || true
+      leap=$(chronyc tracking 2>/dev/null | awk -F': ' '/Leap status/{print $2}' | xargs)
+    fi
     [[ "$leap" == "Normal" ]] && echo "🟢 NTS: <b>Sync</b>" || echo "⚠️ NTS: <b>${leap:-N/D}</b>"
   else
     echo "⚪ NTS: <b>N/D</b>"

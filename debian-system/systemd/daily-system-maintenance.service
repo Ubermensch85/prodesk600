@@ -1,6 +1,6 @@
 [Unit]
 Description=Daily System Maintenance & Automated Upgrade (Debian, Pi-hole, dnsproxy, Tailscale)
-After=network-online.target pihole-FTL.service dnsproxy.service
+After=network-online.target pihole-FTL.service dnsproxy.service chrony.service
 Wants=network-online.target
 
 [Service]
