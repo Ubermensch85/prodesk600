@@ -297,7 +297,7 @@ ${SEP}
 
 🔐 <b>Rete &amp; Sicurezza DNS</b>
 ├ 🟢 Pi-hole v6: ${PIHOLE_STATS}
-├ 🟢 dnsproxy: <code>${INSTALLED_DNSPROXY}</code> (DoQ + DoH/H2)
+├ 🟢 dnsproxy: <code>${INSTALLED_DNSPROXY}</code> (Quad9 DoH/H2)
 ├ ${DNSSEC_STR} · ${NTS_STR}
 └ ${TS_ICON} Tailscale: <code>${TAILSCALE_IP}</code> (Exit Node)
 

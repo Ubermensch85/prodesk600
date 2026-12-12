@@ -126,15 +126,15 @@ check_upstream_quad9() {
   if [[ -n "$quic_upstreams" ]]; then
     ok "Upstream primari DoQ (QUIC):"
     while IFS= read -r u; do info "  $u"; done <<< "$quic_upstreams"
-  else
-    warn "Nessun upstream QUIC primario trovato"
   fi
 
   if [[ -n "$doh_upstreams" ]]; then
-    ok "Upstream primari DoH:"
+    ok "Upstream primari DoH (HTTP/2 TLS 1.3):"
     while IFS= read -r u; do info "  $u"; done <<< "$doh_upstreams"
-  else
-    info "Nessun upstream DoH primario configurato"
+  fi
+
+  if [[ -z "$quic_upstreams" && -z "$doh_upstreams" ]]; then
+    fail "Nessun upstream cifrato (DoH/DoQ) primario trovato"
   fi
 
   if [[ -n "$fallback_upstreams" ]]; then
@@ -155,16 +155,26 @@ check_upstream_quad9() {
     warn "Nessun socket UDP trovato per dnsproxy"
   fi
 
-  # Verifica traffico QUIC live
+  # Verifica traffico cifrato live (DoQ UDP/853 oppure DoH TCP/443)
   if command -v timeout &>/dev/null && command -v tcpdump &>/dev/null; then
-    info "Verifica pacchetti QUIC in corso (3 secondi)..."
-    # Forza una query per generare traffico
-    dig @"${DNSPROXY_IP}" -p "${DNSPROXY_PORT}" "quad9-quic-test.${TEST_DOMAIN}" +short &>/dev/null &
-    quic_packets=$(timeout 3 tcpdump -i any -n udp port 853 2>/dev/null | wc -l)
-    if [[ "$quic_packets" -gt 0 ]]; then
-      ok "Pacchetti UDP/853 catturati: $quic_packets (conferma traffico DoQ)"
+    if [[ -n "$quic_upstreams" ]]; then
+      info "Verifica pacchetti QUIC in corso (3 secondi)..."
+      dig @"${DNSPROXY_IP}" -p "${DNSPROXY_PORT}" "quad9-quic-test.${TEST_DOMAIN}" +short &>/dev/null &
+      quic_packets=$(timeout 3 tcpdump -i any -n udp port 853 2>/dev/null | wc -l)
+      if [[ "$quic_packets" -gt 0 ]]; then
+        ok "Pacchetti UDP/853 catturati: $quic_packets (conferma traffico DoQ)"
+      else
+        info "Nessun pacchetto su :853 nel periodo di campionamento (potrebbe essere in cache)"
+      fi
     else
-      info "Nessun pacchetto su :853 nel periodo di campionamento (potrebbe essere in cache)"
+      info "Verifica pacchetti DoH (TCP/443) in corso (3 secondi)..."
+      dig @"${DNSPROXY_IP}" -p "${DNSPROXY_PORT}" "quad9-doh-test-$(date +%s).${TEST_DOMAIN}" +short &>/dev/null &
+      doh_packets=$(timeout 3 tcpdump -i any -n tcp port 443 and \( host 9.9.9.9 or host 2620:fe::fe \) 2>/dev/null | wc -l)
+      if [[ "$doh_packets" -gt 0 ]]; then
+        ok "Pacchetti TCP/443 verso Quad9 catturati: $doh_packets (conferma traffico DoH HTTP/2)"
+      else
+        info "Nessun pacchetto su :443 nel periodo di campionamento (potrebbe essere in cache)"
+      fi
     fi
   fi
 }
