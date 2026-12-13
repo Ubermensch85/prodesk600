@@ -116,14 +116,19 @@ ufw allow in on tailscale0 to any port 445 proto tcp \
     comment "Samba SMB3 da Tailscale" > /dev/null
 echo "      [OK] Samba TCP 445 (LAN + Tailscale)"
 
-# PLEX — TCP 32400 (LAN, WAN Port-Forwarding e Tailscale)
+# PLEX — TCP 32400 (LAN e Tailscale)
 ufw allow in on eno1 from 192.168.1.0/24 to any port 32400 proto tcp \
     comment "Plex da LAN" > /dev/null
-ufw allow in on eno1 to any port 32400 proto tcp \
-    comment "Plex Remote Access WAN/LAN" > /dev/null
 ufw allow in on tailscale0 to any port 32400 proto tcp \
     comment "Plex da Tailscale" > /dev/null
-echo "      [OK] Plex TCP 32400 (LAN + WAN + Tailscale)"
+echo "      [OK] Plex TCP 32400 (LAN + Tailscale)"
+
+# JELLYFIN — TCP 8096 (LAN e Tailscale)
+ufw allow in on eno1 from 192.168.1.0/24 to any port 8096 proto tcp \
+    comment "Jellyfin da LAN" > /dev/null
+ufw allow in on tailscale0 to any port 8096 proto tcp \
+    comment "Jellyfin da Tailscale" > /dev/null
+echo "      [OK] Jellyfin TCP 8096 (LAN + Tailscale)"
 
 # TRANSMISSION Web UI — TCP 9091
 ufw allow in on eno1 from 192.168.1.0/24 to any port 9091 proto tcp \

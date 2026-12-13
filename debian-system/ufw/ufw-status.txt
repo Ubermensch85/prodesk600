@@ -23,7 +23,6 @@ Anywhere on lo             ALLOW IN    Anywhere                   # Consenti tra
 9091/tcp on eno1           ALLOW IN    192.168.1.0/24             # Transmission Web UI da LAN
 9091/tcp on tailscale0     ALLOW IN    Anywhere                   # Transmission Web UI da Tailscale
 32410:32415/udp on eno1    ALLOW IN    192.168.1.0/24             # Plex GDM discovery da LAN
-32400/tcp on eno1          ALLOW IN    Anywhere                   # Plex Remote Access WAN/LAN
 31641/udp on eno1          ALLOW IN    Anywhere                   # Tailscale WireGuard handshake
 25413/tcp on eno1          ALLOW IN    Anywhere                   # Transmission BitTorrent TCP
 25413/udp on eno1          ALLOW IN    Anywhere                   # Transmission BitTorrent UDP
@@ -57,7 +56,6 @@ Anywhere (v6) on lo        ALLOW IN    Anywhere (v6)              # Consenti tra
 9091/tcp on eno1           ALLOW IN    2a01:e11:2009:d1d0::/64    # Transmission Web UI da LAN GUA
 32410:32415/udp on eno1    ALLOW IN    2a01:e11:2009:d1d0::/64    # Plex GDM discovery IPv6 GUA da LAN
 32410:32415/udp on eno1    ALLOW IN    fd00::/64                  # Plex GDM discovery IPv6 ULA da LAN
-32400/tcp (v6) on eno1     ALLOW IN    Anywhere (v6)              # Plex Remote Access WAN/LAN
 31641/udp (v6) on eno1     ALLOW IN    Anywhere (v6)              # Tailscale WireGuard handshake
 25413/tcp (v6) on eno1     ALLOW IN    Anywhere (v6)              # Transmission BitTorrent TCP
 25413/udp (v6) on eno1     ALLOW IN    Anywhere (v6)              # Transmission BitTorrent UDP
