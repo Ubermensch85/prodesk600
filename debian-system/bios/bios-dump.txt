@@ -1,0 +1,169 @@
+==========================================
+HP ProDesk 600 G3 DM - BIOS SETTINGS DUMP (SANITIZED)
+Date: 2026-12-13T18:04:15+01:00
+BIOS: P22 Ver. 02.50 (07/14/2024)
+Note: Valori post-ottimizzazione (effettivi al prossimo riavvio)
+==========================================
+
+Absolute Persistence Module Current State        | enumeration  | Inactive                       | Inactive;Active 
+Active Management (AMT)                          | enumeration  | Disable                        | Disable;Enable 
+After Power Loss                                 | enumeration  | Power On                       | Power Off;Power On;Previous State 
+Allow OPAL Hard Drive SID Authentication         | enumeration  | Disable                        | Disable;Enable 
+Allow PCIe!PCI SERR# Interrupt                   | enumeration  | Enable                         | Disable;Enable 
+Apply Custom Defaults and Exit                   | enumeration  | No                             | No;Yes 
+Apply Factory Defaults and Exit                  | enumeration  | No                             | No;Yes 
+Are spaces allowed in Administrator and User passwords? | enumeration  | No                             | No;Yes 
+Asset Tracking Number                            | string      | <REDACTED>                     | 
+At least one lower case character is required in Administrator and User passwords | enumeration  | No                             | No;Yes 
+At least one number is required in Administrator and User passwords | enumeration  | No                             | No;Yes 
+At least one symbol is required in Administrator and User passwords | enumeration  | No                             | No;Yes 
+At least one upper case character is required in Administrator and User passwords | enumeration  | No                             | No;Yes 
+Audio Alerts During Boot                         | enumeration  | Enable                         | Disable;Enable 
+Audio Device                                     | enumeration  | Disable                        | Disable;Enable 
+Automatically Check for Updates                  | enumeration  | Monthly                        | Daily;Weekly;Monthly 
+Automatic BIOS Update Setting                    | enumeration  | Disable                        | Disable;Let user decide whether to install updates;Install all updates automatically;Install only important updates automatically 
+BIOS Administrator visible at Power-on Authentication | enumeration  | Enable                         | Disable;Enable 
+BIOS Build Version                               | string      | 0000                           | 
+BIOS Power-On Hour                               | integer     | 0                              | 
+BIOS Power-On Minute                             | integer     | 0                              | 
+BIOS Rollback Policy                             | enumeration  | Unrestricted Rollback to older BIOS  | Unrestricted Rollback to older BIOS;Restricted Rollback to older BIOS 
+BIOS Watchdog Timer (min.)                       | enumeration  | 5                              | 5;10;15;20;25 
+Born On Date                                     | string      | 00/00/0000                     | 
+Build ID                                         | string      | 16WWW6FW601#SABA#DABA          | 
+CD-ROM Boot                                      | enumeration  | Disable                        | Disable;Enable 
+Clear password jumper                            | enumeration  | Honor                          | Ignore;Honor 
+Clear Secure Boot keys                           | enumeration  | Disable                        | Disable;Enable 
+Clear TPM                                        | enumeration  | No                             | No;On next boot 
+Configure Legacy Support and Secure Boot         | enumeration  | Legacy Support Disable and Secure Boot Disable  | Legacy Support Enable and Secure Boot Disable;Legacy Support Disable and Secure Boot Enable;Legacy Support Disable and Secure Boot Disable 
+Configure Option ROM Launch Policy               | enumeration  | All UEFI                       | All Legacy;All UEFI;All UEFI Except Video 
+Configure Storage Controller for Intel Optane    | enumeration  | Disable                        | Disable;Enable 
+Cover Removal Sensor                             | enumeration  | Disabled                       | Disabled;Notify user 
+Custom Keys Image Verification State             | enumeration  | No Custom Keys                 | No Custom Keys;Fail;Success 
+Custom Logo                                      | enumeration  | Not Present                    | Not Present;Present 
+Data transfer timeout                            | integer     | 100                            | 
+Diagnostics URL                                  | enumeration  | Enable                         | Disable;Enable 
+DNS Addresses                                    | string      |                                | 
+DNS Configuration                                | enumeration  | Automatic                      | Automatic;Manual 
+Embedded LAN controller                          | enumeration  | Enable                         | Disable;Enable 
+Enable MS UEFI CA key                            | enumeration  | Yes                            | No;Yes 
+Extended Idle Power States                       | enumeration  | Enable                         | Disable;Enable 
+Fast Boot                                        | enumeration  | Enable                         | Disable;Enable 
+Feature Byte                                     | string      | <REDACTED>                     | 
+Force Check on Reboot                            | enumeration  | Disable                        | Disable;Enable 
+Force HTTP no-cache                              | enumeration  | Disable                        | Disable;Enable 
+Friday                                           | enumeration  | Disable                        | Disable;Enable 
+HP Application Driver                            | enumeration  | Disable                        | Disable;Enable 
+HP_Disk0MapForLegacyBootOrder                    | string      | <REDACTED_DISK_MAP>            | 
+HP_Disk0MapForUefiBootOrder                      | string      | <REDACTED_DISK_MAP>            | 
+Import Custom Secure Boot keys                   | enumeration  | Do Nothing                     | Do Nothing;On next boot 
+Increase Idle Fan Speed(%)                       | integer     | 0                              | 
+Integrated MAC Address 1                         | string      | <REDACTED>                     | 
+Intel Software Guard Extensions (SGX)            | enumeration  | Software control               | Disable;Enable;Software control 
+Internal Speakers                                | enumeration  | Disable                        | Disable;Enable 
+IPv4 Address                                     | string      |                                | 
+IPv4 Configuration                               | enumeration  | Automatic                      | Automatic;Manual 
+IPv4 Gateway                                     | string      |                                | 
+IPv4 Subnet Mask                                 | string      |                                | 
+LAN ! WLAN Auto Switching                        | enumeration  | Disable                        | Disable;Enable 
+Legacy Boot Options                              | enumeration  | Disable                        | Disable;Enable 
+Legacy Boot Order                                | ordered-list  | <no legacy boot options available>  | 
+M.2 SSD                                          | enumeration  | Enable                         | Disable;Enable 
+M.2 USB ! Bluetooth                              | enumeration  | Enable                         | Disable;Enable 
+M.2 WLAN!BT                                      | enumeration  | Enable                         | Disable;Enable 
+Manufacturing Programming Mode                   | enumeration  | Lock                           | Unlock;Lock 
+ME Firmware Version                              | string      | 11.8.50.3425                   | 
+Memory Size                                      | string      | 16384 MB                       | 
+Minimum BIOS Version                             | string      | 00.00                          | 
+Monday                                           | enumeration  | Disable                        | Disable;Enable 
+MS Digital Marker                                | string      | <REDACTED>                     | 
+Multi-processor                                  | enumeration  | Enable                         | Disable;Enable 
+Native OS Firmware Update Service                | enumeration  | Enable                         | Disable;Enable 
+Network (PXE) Boot                               | enumeration  | Disable                        | Disable;Enable 
+NumLock on at boot                               | enumeration  | Enable                         | Disable;Enable 
+OS Watchdog Timer (min.)                         | enumeration  | 5                              | 5;10;15;20;25 
+Ownership Tag                                    | string      | <REDACTED>                     | 
+Password Minimum Length                          | integer     | 8                              | 
+PCI Express Power Management                     | enumeration  | Disable                        | Disable;Enable 
+Permanent Disable Absolute Persistence Module Set Once | enumeration  | No                             | No;Yes 
+Physical Presence Interface                      | enumeration  | Enable                         | Disable;Enable 
+Power Button Override                            | enumeration  | 4 sec                          | Disable;4 sec;15 sec;30 sec 
+Power On from Keyboard Ports                     | enumeration  | Disable                        | Disable;Enable 
+Processor 1 Cache Size (L1!L2!L3)                | string      | 256 KB / 1 MB / 6 MB           | 
+Processor 1 DIMM1                                | string      | Empty                          | 
+Processor 1 DIMM3                                | string      | 16 GB Kingston                 | 
+Processor 1 MicroCode Revision                   | string      | F0                             | 
+Processor 1 Speed                                | string      | 2400 MHz                       | 
+Processor 1 Stepping                             | string      | 3                              | 
+Processor 1 Type                                 | string      | Intel(R) Core(TM) i5-6500T CPU @ 2.50GHz  | 
+Product Family                                   | string      | 103C_53307F HP ProDesk         | 
+Product Name                                     | string      | HP ProDesk 600 G3 DM           | 
+Prompt for Admin password on Capsule Update      | enumeration  | Disable                        | Disable;Enable 
+Prompt for Admin password on F11 (System Recovery) | enumeration  | Disable                        | Disable;Enable 
+Prompt for Admin password on F12 (Network Boot)  | enumeration  | Disable                        | Disable;Enable 
+Prompt for Admin password on F9 (Boot Menu)      | enumeration  | Disable                        | Disable;Enable 
+Prompt on Fixed Storage Change                   | enumeration  | Disable                        | Disable;Enable 
+Prompt on Memory Size Change                     | enumeration  | Disable                        | Disable;Enable 
+Proxy Address                                    | string      |                                | 
+Ready BIOS for Device Guard Use                  | enumeration  | Do Nothing                     | Do Nothing;Configure on Next Boot;Clear Configuration on Next Boot 
+Ready to disable MS UEFI CA Key                  | enumeration  | Ready                          | Not Ready;Ready 
+Reference Code Revision                          | string      | 3.8.8                          | 
+Reset Secure Boot keys to factory defaults       | enumeration  | Disable                        | Disable;Enable 
+Restrict USB Devices                             | enumeration  | Allow all USB Devices          | Allow all USB Devices;Allow only keyboard and mouse;Allow all but storage devices and hubs 
+Runtime Power Management                         | enumeration  | Enable                         | Disable;Enable 
+S5 Maximum Power Savings                         | enumeration  | Disable                        | Disable;Enable 
+SATA1                                            | enumeration  | Disable                        | Disable;Enable 
+SATA Power Management                            | enumeration  | Enable                         | Disable;Enable 
+Saturday                                         | enumeration  | Disable                        | Disable;Enable 
+Save Custom Defaults                             | enumeration  | Do not Save                    | Do not Save;Save 
+Save!Restore MBR of System Hard Drive            | enumeration  | Disable                        | Disable;Enable 
+Secure Erase Completion Date                     | string      | 03/19/2024 12:51               | 
+Secure Erase Completion Status                   | string      | Success                        | 
+Secure Erase Hard Disk Model Number              | string      | WDC WD5000LPLX-66ZNTT1         | 
+Secure Erase Hard Disk Serial Number             | string      | <REDACTED>                     | 
+Select Keyboard Layout                           | enumeration  | Italiano                       | English;Deutsch;Espanol;Italiano;Francais;Japanese;Portugues;Dansk;Svenska;Nederlands;Norsk;Suomi;Simplified Chinese;Traditional Chinese;Russian 
+Select Language                                  | enumeration  | Italiano                       | English;Deutsch;Espanol;Italiano;Francais;Japanese;Portugues;Dansk;Svenska;Nederlands;Norsk;Suomi;Simplified Chinese;Traditional Chinese;Russian 
+Serial Number                                    | string      | <REDACTED>                     | 
+Show Unconfigure ME Confirmation Prompt          | enumeration  | Enable                         | Disable;Enable 
+SKU Number                                       | string      | 1FY61UT#ABA                    | 
+SOL Terminal Emulation Mode                      | enumeration  | ANSI                           | ANSI;VT100 
+Startup Delay (sec.)                             | enumeration  | 0                              | 0;5;10;15;20;25;30;35;40;45;50;55;60 
+Sunday                                           | enumeration  | Disable                        | Disable;Enable 
+Super I!O Firmware Version                       | string      | 6.2.29                         | 
+Sure_Start                                       |             |                                | 
+SureStart Production Mode                        | enumeration  | Enable                         | Disable;Enable 
+System BIOS Version                              | string      | P22 Ver. 02.50  07/14/2024     | 
+System Board CT Number                           | string      | <REDACTED>                     | 
+System Board ID                                  | string      | 829E                           | 
+System Management Command                        | enumeration  | Enable                         | Disable;Enable 
+Thursday                                         | enumeration  | Disable                        | Disable;Enable 
+TPM Activation Policy                            | enumeration  | Allow user to reject           | F1 to Boot;Allow user to reject;No prompts 
+TPM Device                                       | enumeration  | Available                      | Hidden;Available 
+TPM Specification Version                        | string      | 2.0                            | 
+TPM State                                        | enumeration  | Enable                         | Disable;Enable 
+Tuesday                                          | enumeration  | Disable                        | Disable;Enable 
+Turbo-boost                                      | enumeration  | Enable                         | Disable;Enable 
+UEFI Boot Options                                | enumeration  | Enable                         | Disable;Enable 
+UEFI Boot Order                                  | ordered-list  | HDD:M.2:1;HDD:USB:1            | 
+Unconfigure AMT on next boot                     | enumeration  | Do Not Apply                   | Do Not Apply;Apply 
+Unique Sleep State Blink Rates                   | enumeration  | Disable                        | Disable;Enable 
+Universally Unique Identifier (UUID)             | string      | <REDACTED>                     | 
+Update Address                                   | string      |                                | 
+Update BIOS via Network                          | enumeration  | Disable                        | Disable;Enable 
+Update Source                                    | enumeration  | HP                             | HP;Custom 
+USB Key Provisioning Support                     | enumeration  | Disable                        | Disable;Enable 
+USB Redirection Support                          | enumeration  | Enable                         | Disable;Enable 
+USB Storage Boot                                 | enumeration  | Enable                         | Disable;Enable 
+USB Type-C Controller Firmware Update            | enumeration  | Enable                         | Disable;Enable 
+USB Type-C Controller(s) Firmware Version:       | ordered-list  | Onboard PD Front1 : 6.4.0      | 
+Use Proxy                                        | enumeration  | Disable                        | Disable;Enable 
+Verbose Boot Messages                            | enumeration  | Disable                        | Disable;Enable 
+Video BIOS Version                               | string      | Intel(R) GOP Driver [9.0.1056]  | 
+Video Memory Size                                | enumeration  | 32 MB                          | 32 MB;64 MB;128 MB;256 MB;512 MB 
+Virtualization Technology for Directed I!O (VTd) | enumeration  | Enable                         | Disable;Enable 
+Virtualization Technology (VTx)                  | enumeration  | Enable                         | Disable;Enable 
+Wake On LAN                                      | enumeration  | Boot to Hard Drive             | Disabled;Boot to Network;Boot to Hard Drive;Boot to Normal Boot Order 
+Wake on LAN Power-on Password Policy             | enumeration  | Require Password               | Bypass Password;Require Password 
+Wake on WLAN                                     | enumeration  | Disable                        | Disable;Enable 
+Watchdog Timer                                   | enumeration  | Disable                        | Disable;Enable 
+Wednesday                                        | enumeration  | Disable                        | Disable;Enable 
+Wireless Manageability                           | enumeration  | Disable                        | Disable;Enable 

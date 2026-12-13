@@ -8,7 +8,7 @@ Questo repository contiene la configurazione completa, ottimizzata e documentata
 
 ## 1. Specifiche Hardware & Rete
 
-* **Hardware**: HP ProDesk 600 Mini PC
+* **Hardware**: HP ProDesk 600 G3 DM (BIOS `P22 Ver. 02.50`, ottimizzato per server 24/7 — vedi [`debian-system/bios/bios-optimization.md`](debian-system/bios/bios-optimization.md))
 * **CPU**: Intel(R) Core(TM) i5-6500T (4 Core, 4 Thread @ 2.50GHz, turbo 3.10GHz)
 * **RAM**: 16 GB DDR4 (14 GB liberi costanti)
 * **Storage**: SSD NVMe/SATA interno + HDD multimediale esterno
@@ -90,6 +90,9 @@ prodesk600/
 ├── .gitignore                         # Esclusione log, file temporanei e segreti
 │
 ├── debian-system/
+│   ├── bios/
+│   │   ├── bios-optimization.md       # Audit, ottimizzazioni BIOS/UEFI applicate via hp-bioscfg
+│   │   └── bios-dump.txt              # Dump completo e sanitizzato delle impostazioni BIOS
 │   ├── sysctl.d/
 │   │   └── 99-prodesk-tuning.conf     # Buffer UDP (16MB) e IP forwarding (IPv4/IPv6)
 │   ├── network/
