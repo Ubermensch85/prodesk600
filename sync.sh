@@ -26,6 +26,13 @@ sudo ufw status verbose > "$REPO_DIR/debian-system/ufw/ufw-status.txt" 2>/dev/nu
 cp /home/ubermensch/ufw-setup.sh "$REPO_DIR/debian-system/ufw/" 2>/dev/null || true
 sudo cat /etc/ufw/before.rules > "$REPO_DIR/debian-system/ufw/before.rules" 2>/dev/null || true
 
+# Zsh (sanitizzato)
+mkdir -p "$REPO_DIR/debian-system/zsh"
+if [[ -f /home/ubermensch/.zshrc ]]; then
+  sed -e 's/GEMINI_API_KEY=".*"/GEMINI_API_KEY="<REDACTED>"/' \
+      /home/ubermensch/.zshrc > "$REPO_DIR/debian-system/zsh/.zshrc"
+fi
+
 # 2. DNS & Network
 echo "[+] Copia stack DNS & dnsproxy..."
 cp /etc/dnsproxy/config.yaml "$REPO_DIR/dns-network/dnsproxy/" 2>/dev/null || true
@@ -81,6 +88,9 @@ fi
 
 cp /var/lib/transmission-daemon/torrent-done.sh "$REPO_DIR/multimedia/transmission/" 2>/dev/null || true
 cp /usr/local/bin/plex-media-watcher.py "$REPO_DIR/multimedia/plex/" 2>/dev/null || true
+mkdir -p "$REPO_DIR/multimedia/jellyfin"
+sudo cp /etc/jellyfin/encoding.xml /etc/jellyfin/network.xml "$REPO_DIR/multimedia/jellyfin/" 2>/dev/null || true
+sudo chown -R ubermensch:ubermensch "$REPO_DIR/multimedia/jellyfin" 2>/dev/null || true
 cp /usr/local/bin/sort-plex-media.py "$REPO_DIR/multimedia/scripts/" 2>/dev/null || true
 cp /usr/local/bin/optimize-mkv-audio.py "$REPO_DIR/multimedia/scripts/" 2>/dev/null || true
 cp /home/ubermensch/scaricamp3.sh "$REPO_DIR/multimedia/scripts/" 2>/dev/null || true
