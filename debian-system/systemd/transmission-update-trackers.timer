@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily update of Transmission default public trackers
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=1h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -77,6 +77,7 @@ Questo repository contiene la configurazione completa, ottimizzata e documentata
   * Accesso ristretto rigorosamente a: subnet locale `192.168.1.0/24`, Tailscale `100.64.0.0/10` e ULA IPv6 `fd00::/64`.
 * **Transmission & Plex Automation**:
   * Web GUI e daemon integrato.
+  * Aggiornamento giornaliero automatico dei `default-trackers` pubblici da `https://newtrackon.com/api/stable` via RPC locale a caldo (`update-transmission-trackers.py` + timer systemd `transmission-update-trackers.timer`, senza riavviare il daemon).
   * Al termine di ogni download viene invocato `torrent-done.sh` che lancia `sort-plex-media.py` per catalogare e pulire i media prima che Plex esegua il refresh della libreria.
 
 ---
@@ -100,7 +101,9 @@ prodesk600/
 │   ├── systemd/
 │   │   ├── dnsproxy.service           # Unità systemd per dnsproxy (DoQ/DoH3)
 │   │   ├── dns-check.service          # Unità systemd per esecuzione DNS Sentinel
-│   │   └── dns-check.timer            # Timer orario con OnBootSec=5min
+│   │   ├── dns-check.timer            # Timer orario con OnBootSec=5min
+│   │   ├── transmission-update-trackers.service # Aggiornamento default-trackers Transmission via RPC
+│   │   └── transmission-update-trackers.timer   # Timer giornaliero per aggiornamento tracker newTrackon
 │   └── ufw/
 │       ├── ufw-setup.sh               # Script per ripristinare il set di regole UFW
 │       └── ufw-status.txt             # Dump dettagliato delle regole firewall attive
@@ -126,7 +129,8 @@ prodesk600/
     │   └── smb.conf                   # Configurazione sicura Samba SMB3 con moduli Apple
     ├── transmission/
     │   ├── settings.json              # Configurazione transmission-daemon (sanitizzata)
-    │   └── torrent-done.sh            # Hook post-completamento torrent
+    │   ├── torrent-done.sh            # Hook post-completamento torrent
+    │   └── update-transmission-trackers.py # Aggiornamento automatico tracker pubblici (newTrackon stable)
     ├── plex/
     │   └── plex-media-watcher.py      # Monitor del filesystem per notifiche libreria
     └── scripts/

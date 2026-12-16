@@ -18,6 +18,8 @@ cp /etc/systemd/system/dns-check.service "$REPO_DIR/debian-system/systemd/" 2>/d
 cp /etc/systemd/system/dns-check.timer "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/system/daily-system-maintenance.service "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/system/daily-system-maintenance.timer "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
+cp /etc/systemd/system/transmission-update-trackers.service "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
+cp /etc/systemd/system/transmission-update-trackers.timer "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/journald.conf.d/00-log2ram.conf "$REPO_DIR/debian-system/systemd/journald-00-log2ram.conf" 2>/dev/null || true
 cp /etc/dhcpcd.conf "$REPO_DIR/debian-system/network/" 2>/dev/null || true
 mkdir -p "$REPO_DIR/debian-system/chrony"
@@ -87,6 +89,7 @@ if [[ -f /etc/transmission-daemon/settings.json ]]; then
 fi
 
 cp /var/lib/transmission-daemon/torrent-done.sh "$REPO_DIR/multimedia/transmission/" 2>/dev/null || true
+cp /usr/local/bin/update-transmission-trackers.py "$REPO_DIR/multimedia/transmission/" 2>/dev/null || true
 cp /usr/local/bin/plex-media-watcher.py "$REPO_DIR/multimedia/plex/" 2>/dev/null || true
 mkdir -p "$REPO_DIR/multimedia/jellyfin"
 sudo cp /etc/jellyfin/encoding.xml /etc/jellyfin/network.xml "$REPO_DIR/multimedia/jellyfin/" 2>/dev/null || true

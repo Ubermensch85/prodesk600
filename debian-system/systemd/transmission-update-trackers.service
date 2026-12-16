@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Transmission default public trackers from newTrackon (stable)
+After=network-online.target transmission-daemon.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=debian-transmission
+ExecStart=/usr/local/bin/update-transmission-trackers.py
