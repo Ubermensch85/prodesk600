@@ -83,9 +83,9 @@ fi
 echo "[+] Copia configurazioni multimedia (Samba, Transmission, Plex)..."
 cp /etc/samba/smb.conf "$REPO_DIR/multimedia/samba/" 2>/dev/null || true
 
-if [[ -f /etc/transmission-daemon/settings.json ]]; then
+if [[ -f /var/lib/transmission-daemon/.config/transmission-daemon/settings.json ]]; then
   sudo sed -e 's/"rpc-password": .*/"rpc-password": "<REDACTED>",/' \
-           /etc/transmission-daemon/settings.json > "$REPO_DIR/multimedia/transmission/settings.json"
+           /var/lib/transmission-daemon/.config/transmission-daemon/settings.json > "$REPO_DIR/multimedia/transmission/settings.json"
 fi
 
 cp /var/lib/transmission-daemon/torrent-done.sh "$REPO_DIR/multimedia/transmission/" 2>/dev/null || true
