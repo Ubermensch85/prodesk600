@@ -28,7 +28,7 @@ Dai test reali su LAN Gigabit (`eno1` 1000 Mbps, latenza `~1,2 ms`, packet loss 
 - **Codec supportati / spunte:** **solo `AC3`** attivo *(lasciare spenti DTS / DTS-HD / EAC3 / TrueHD; lo script [`optimize-mkv-audio.py`](../scripts/optimize-mkv-audio.py) imposta già AC-3 come traccia italiana di default negli MKV)*
 
 ### Sottotitoli
-- **Masterizza sottotitoli (Burn Subtitles):** **`Solo formati immagine`** *(evita transcodifica video CPU sui sottotitoli testuali `.srt`)*
+- **Masterizza sottotitoli (Burn Subtitles):** **`Mai`** *(evita sempre la transcodifica video CPU su i5-6500T; gli `.srt` restano supportati senza transcoding. Passare a `Solo formati immagine` solo se servono sottotitoli PGS/VOBSUB forzati non visibili sulla TV)*
 
 ### Rete / Avanzate
 - **Consenti connessioni non sicure:** `Sulla stessa rete`
