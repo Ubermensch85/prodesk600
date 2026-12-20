@@ -132,7 +132,8 @@ prodesk600/
     │   ├── torrent-done.sh            # Hook post-completamento torrent
     │   └── update-transmission-trackers.py # Aggiornamento automatico tracker pubblici (newTrackon stable)
     ├── plex/
-    │   └── plex-media-watcher.py      # Monitor del filesystem per notifiche libreria
+    │   ├── plex-media-watcher.py      # Monitor del filesystem per notifiche libreria
+    │   └── hisense-vidaa-settings.md  # Impostazioni ottimali Plex Server & TV Hisense (VIDAA)
     └── scripts/
         ├── sort-plex-media.py         # Parser e catalogatore media Plex
         ├── optimize-mkv-audio.py      # Ottimizzazione tracce audio contenitori MKV
