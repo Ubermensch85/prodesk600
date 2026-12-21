@@ -8,7 +8,8 @@
   <MaxMuxingQueueSize>2048</MaxMuxingQueueSize>
   <EnableThrottling>true</EnableThrottling>
   <ThrottleDelaySeconds>180</ThrottleDelaySeconds>
-  <EnableSegmentDeletion>false</EnableSegmentDeletion>
+  <TranscodingTempPath>/dev/shm/jellyfin-transcode</TranscodingTempPath>
+  <EnableSegmentDeletion>true</EnableSegmentDeletion>
   <SegmentKeepSeconds>720</SegmentKeepSeconds>
   <HardwareAccelerationType>vaapi</HardwareAccelerationType>
   <EncoderAppPathDisplay>/usr/lib/jellyfin-ffmpeg/ffmpeg</EncoderAppPathDisplay>
