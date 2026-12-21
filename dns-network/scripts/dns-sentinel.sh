@@ -27,6 +27,14 @@ for conf in "/etc/dns-guardian/telegram.conf" "/home/ubermensch/.config/dns-guar
   fi
 done
 
+# ── Healthchecks.io ──────────────────────────────────────────────────────────
+[[ -f "/etc/dns-guardian/healthchecks.conf" ]] && source "/etc/dns-guardian/healthchecks.conf"
+
+hc_ping() {
+  local url="${1:-}" suffix="${2:-}"
+  [[ -n "$url" ]] && curl -fsS -m 10 --retry 3 -o /dev/null "${url}${suffix}" 2>/dev/null || true
+}
+
 html_escape() {
   printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
 }
@@ -235,6 +243,7 @@ ${WARNS}}
 🔧 Verifica: <code>sudo systemctl status dnsproxy pihole-FTL</code>"
     send_telegram "$MSG"
   fi
+  [[ "${ACTION:-}" == "--cron" ]] && hc_ping "${HC_DNS_SENTINEL_URL:-}" "/fail"
   exit $EXIT_CODE
 fi
 
@@ -326,4 +335,5 @@ ${SEP}
   fi
 fi
 
+[[ "${ACTION:-}" == "--cron" ]] && hc_ping "${HC_DNS_SENTINEL_URL:-}"
 exit 0

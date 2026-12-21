@@ -28,6 +28,14 @@ for conf in "/etc/dns-guardian/telegram.conf" "/home/ubermensch/.config/dns-guar
   fi
 done
 
+# ── Healthchecks.io ──────────────────────────────────────────────────────────
+[[ -f "/etc/dns-guardian/healthchecks.conf" ]] && source "/etc/dns-guardian/healthchecks.conf"
+
+hc_ping() {
+  local url="${1:-}" suffix="${2:-}"
+  [[ -n "$url" ]] && curl -fsS -m 10 --retry 3 -o /dev/null "${url}${suffix}" 2>/dev/null || true
+}
+
 html_escape() {
   printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'
 }
@@ -118,6 +126,7 @@ get_uptime_short() {
 }
 
 logger -t "$LOG_TAG" "Avvio manutenzione e aggiornamento autonomo giornaliero..."
+hc_ping "${HC_DAILY_MAINT_URL:-}" "/start"
 
 # Pre-flight check DNS prima di toccare il sistema
 if ! dig @127.0.0.1 -p 53 cloudflare.com +short +time=2 +tries=1 >/dev/null 2>&1; then
@@ -300,6 +309,12 @@ ${SEP}
 📦 <b>Aggiornamenti</b>
 ${UPDATE_BLOCK}${REBOOT_BLOCK}"
   send_telegram "$MSG"
+fi
+
+if [[ $VERIFY_EXIT -eq 0 && ${#ERRORS[@]} -eq 0 ]]; then
+  hc_ping "${HC_DAILY_MAINT_URL:-}"
+else
+  hc_ping "${HC_DAILY_MAINT_URL:-}" "/fail"
 fi
 
 logger -t "$LOG_TAG" "Manutenzione completata con exit code $VERIFY_EXIT."

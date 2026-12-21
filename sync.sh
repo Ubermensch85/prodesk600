@@ -18,6 +18,8 @@ cp /etc/systemd/system/dns-check.service "$REPO_DIR/debian-system/systemd/" 2>/d
 cp /etc/systemd/system/dns-check.timer "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/system/daily-system-maintenance.service "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/system/daily-system-maintenance.timer "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
+cp /etc/systemd/system/healthchecks-heartbeat.service "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
+cp /etc/systemd/system/healthchecks-heartbeat.timer "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/system/transmission-update-trackers.service "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/system/transmission-update-trackers.timer "$REPO_DIR/debian-system/systemd/" 2>/dev/null || true
 cp /etc/systemd/journald.conf.d/00-log2ram.conf "$REPO_DIR/debian-system/systemd/journald-00-log2ram.conf" 2>/dev/null || true
