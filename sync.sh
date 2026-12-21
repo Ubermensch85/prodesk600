@@ -95,7 +95,7 @@ cp /usr/local/bin/update-transmission-trackers.py "$REPO_DIR/multimedia/transmis
 cp /usr/local/bin/plex-media-watcher.py "$REPO_DIR/multimedia/plex/" 2>/dev/null || true
 mkdir -p "$REPO_DIR/multimedia/jellyfin/ScheduledTasks"
 sudo cp /etc/jellyfin/encoding.xml /etc/jellyfin/network.xml "$REPO_DIR/multimedia/jellyfin/" 2>/dev/null || true
-sudo cp /etc/jellyfin/ScheduledTasks/*.js "$REPO_DIR/multimedia/jellyfin/ScheduledTasks/" 2>/dev/null || true
+sudo bash -c "cp /etc/jellyfin/ScheduledTasks/*.js '$REPO_DIR/multimedia/jellyfin/ScheduledTasks/'" 2>/dev/null || true
 sudo chown -R ubermensch:ubermensch "$REPO_DIR/multimedia/jellyfin" 2>/dev/null || true
 cp /usr/local/bin/sort-plex-media.py "$REPO_DIR/multimedia/scripts/" 2>/dev/null || true
 cp /usr/local/bin/optimize-mkv-audio.py "$REPO_DIR/multimedia/scripts/" 2>/dev/null || true
