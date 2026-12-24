@@ -319,20 +319,6 @@ ${SEP}
 📦 <b>Aggiornamenti</b>
 ${UPDATE_BLOCK}${REBOOT_BLOCK}"
   send_telegram "$MSG"
-
-elif [[ -n "$LATEST_DNSPROXY" && "$LATEST_DNSPROXY" != "$INSTALLED_DNSPROXY" ]]; then
-  # Notifica aggiornamento dnsproxy una sola volta per versione
-  if [[ ! -f "$UPDATE_STATE_FILE" ]] || ! grep -q "$LATEST_DNSPROXY" "$UPDATE_STATE_FILE"; then
-    echo "{\"last_notified_dnsproxy\": \"$LATEST_DNSPROXY\"}" > "$UPDATE_STATE_FILE"
-    MSG="${HOST_HEADER}
-🔔 <b>Aggiornamento Disponibile</b> · <i>${DATE}</i>
-${SEP}
-📦 Componente: <b>AdGuard dnsproxy</b>
-├ Versione attuale: <code>${INSTALLED_DNSPROXY}</code>
-└ Nuova release: <code>${LATEST_DNSPROXY}</code>
-ℹ️ Verrà applicato automaticamente con rollback alle 04:00."
-    send_telegram "$MSG"
-  fi
 fi
 
 [[ "${ACTION:-}" == "--cron" ]] && hc_ping "${HC_DNS_SENTINEL_URL:-}"

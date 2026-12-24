@@ -1,12 +1,12 @@
 [Unit]
-Description=Healthchecks.io Heartbeat — Rete e Stack DNS locale
-After=network-online.target pihole-FTL.service dnsproxy.service
+Description=Healthchecks.io Heartbeat — Rete e Stack DNS locale (ProDesk 600)
+After=network-online.target pihole-FTL.service dnsproxy.service tailscaled.service
 Wants=network-online.target
 
 [Service]
 Type=oneshot
 EnvironmentFile=/etc/dns-guardian/healthchecks.conf
-ExecStart=/bin/bash -c 'systemctl is-active --quiet pihole-FTL dnsproxy && curl -fsS -m 10 --retry 3 -o /dev/null "$HC_HEARTBEAT_URL"'
+ExecStart=/bin/bash -c 'systemctl is-active --quiet pihole-FTL dnsproxy tailscaled && dig @127.0.0.1 -p 53 cloudflare.com +short +time=3 +tries=1 | grep -q . && curl -fsS -m 10 --retry 3 -o /dev/null "$HC_HEARTBEAT_URL"'
 User=root
 StandardOutput=journal
 StandardError=journal

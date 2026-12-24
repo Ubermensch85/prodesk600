@@ -137,6 +137,7 @@ if ! dig @127.0.0.1 -p 53 cloudflare.com +short +time=2 +tries=1 >/dev/null 2>&1
 ${SEP}
 La catena DNS locale presenta anomalie prima dell'aggiornamento.
 Nessuna modifica effettuata per sicurezza."
+  hc_ping "${HC_DAILY_MAINT_URL:-}" "/fail"
   exit 1
 fi
 
@@ -283,7 +284,7 @@ ${FAILS}}
 ⚡ Router <code>${PING_ROUTER}</code> · Quad9 <code>${PING_QUAD9}</code> · CF <code>${PING_CF}</code>
 🖥️ CPU <code>${CPU_TEMP}</code> · RAM <code>${RAM_PCT}</code> · Disco <code>${DISK_PCT}</code>${REBOOT_BLOCK}"
   send_telegram "$MSG"
-else
+elif [[ ${#UPDATED_ITEMS[@]} -gt 0 || -n "$REBOOT_BLOCK" ]]; then
   if [[ ${#UPDATED_ITEMS[@]} -gt 0 ]]; then
     UPDATE_BLOCK=$(printf "• %s\n" "${UPDATED_ITEMS[@]}")
   else
@@ -309,6 +310,8 @@ ${SEP}
 📦 <b>Aggiornamenti</b>
 ${UPDATE_BLOCK}${REBOOT_BLOCK}"
   send_telegram "$MSG"
+else
+  logger -t "$LOG_TAG" "Nessun aggiornamento né anomalia: notifica Telegram omessa (stato OK confermato via Healthchecks.io)."
 fi
 
 if [[ $VERIFY_EXIT -eq 0 && ${#ERRORS[@]} -eq 0 ]]; then
